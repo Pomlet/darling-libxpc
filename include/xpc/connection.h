@@ -43,6 +43,12 @@ XPC_EXPORT const struct _xpc_dictionary_s _xpc_error_termination_imminent;
 typedef void (*xpc_finalizer_t)(void *value);
 
 void xpc_connection_activate(xpc_connection_t connection);
+int xpc_connection_set_peer_code_signing_requirement(xpc_connection_t connection, const char *requirement);
+int xpc_connection_set_peer_team_identity_requirement(xpc_connection_t connection, const char *signing_identifier);
+int xpc_connection_set_peer_platform_identity_requirement(xpc_connection_t connection, const char *signing_identifier);
+int xpc_connection_set_peer_entitlement_exists_requirement(xpc_connection_t connection, const char *entitlement);
+int xpc_connection_set_peer_entitlement_matches_value_requirement(xpc_connection_t connection, const char *entitlement, xpc_object_t value);
+int xpc_connection_set_peer_lightweight_code_requirement(xpc_connection_t connection, xpc_object_t requirement);
 void xpc_connection_cancel(xpc_connection_t connection);
 xpc_connection_t xpc_connection_create(const char *name, dispatch_queue_t targetq);
 xpc_connection_t xpc_connection_create_from_endpoint(xpc_endpoint_t endpoint);

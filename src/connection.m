@@ -23,6 +23,7 @@
 #import <xpc/util.h>
 #import <xpc/private.h>
 #import <xpc/connection.h>
+#include <errno.h>
 #include <pthread/pthread.h>
 #include <bootstrap.h>
 #include <xpc/serialization.h>
@@ -1401,6 +1402,38 @@ static void xpc_connection_select_instance(xpc_connection_t xconn, const uint8_t
 XPC_EXPORT
 void xpc_connection_set_instance(xpc_connection_t xconn, uuid_t uuid) {
 	xpc_connection_select_instance(xconn, uuid);
+};
+
+// Peer requirements (macOS 12 and later). Darling verifies no code signatures, so every peer
+// satisfies them; a malformed argument is still refused.
+XPC_EXPORT
+int xpc_connection_set_peer_code_signing_requirement(xpc_connection_t xconn, const char* requirement) {
+	return (xconn == NULL || requirement == NULL) ? EINVAL : 0;
+};
+
+XPC_EXPORT
+int xpc_connection_set_peer_team_identity_requirement(xpc_connection_t xconn, const char* signing_identifier) {
+	return xconn == NULL ? EINVAL : 0;
+};
+
+XPC_EXPORT
+int xpc_connection_set_peer_platform_identity_requirement(xpc_connection_t xconn, const char* signing_identifier) {
+	return xconn == NULL ? EINVAL : 0;
+};
+
+XPC_EXPORT
+int xpc_connection_set_peer_entitlement_exists_requirement(xpc_connection_t xconn, const char* entitlement) {
+	return (xconn == NULL || entitlement == NULL) ? EINVAL : 0;
+};
+
+XPC_EXPORT
+int xpc_connection_set_peer_entitlement_matches_value_requirement(xpc_connection_t xconn, const char* entitlement, xpc_object_t value) {
+	return (xconn == NULL || entitlement == NULL || value == NULL) ? EINVAL : 0;
+};
+
+XPC_EXPORT
+int xpc_connection_set_peer_lightweight_code_requirement(xpc_connection_t xconn, xpc_object_t requirement) {
+	return (xconn == NULL || requirement == NULL) ? EINVAL : 0;
 };
 
 XPC_EXPORT
